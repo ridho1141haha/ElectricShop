@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Toko Elektronik Modern</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="navbar">
+                <a href="index.html" class="logo">Elekto.ID</a>
+                <nav class="nav-menu">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html" class="active">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-actions">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Cari produk...">
+                    </div>
+                    <a href="cart.html" class="cart-icon">🛒<span>0</span></a>
+                    <button id="theme-toggle" class="theme-toggle-btn">🌙</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h2>Hubungi Kami</h2>
+            <p>Punya pertanyaan atau butuh bantuan? Jangan ragu untuk menghubungi kami melalui detail di bawah atau isi formulir.</p>
+            
+            <div class="contact-info">
+                <p><strong>Email:</strong> support@elekto.id</p>
+                <p><strong>WhatsApp:</strong> +62 812 3456 7890</p>
+                <p><strong>Alamat:</strong> Jl. Teknologi No. 1, Jakarta</p>
+            </div>
+
+            <form class="contact-form">
+                <h3>Kirim Pesan</h3>
+                <div class="form-group">
+                    <label for="contact-name">Nama Anda</label>
+                    <input type="text" id="contact-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-email">Email Anda</label>
+                    <input type="email" id="contact-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-message">Pesan Anda</label>
+                    <textarea id="contact-message" rows="6" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Kirim</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <!-- ... (Isi footer sama seperti halaman lain) ... -->
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <div id="toast-container"></div>
+</body>
+</html>

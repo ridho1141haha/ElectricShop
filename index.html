@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Elektronik Modern</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="navbar">
+                <a href="index.html" class="logo">Elekto.ID</a>
+                <nav class="nav-menu">
+                    <ul>
+                        <li><a href="index.html" class="active">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-actions">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Cari produk...">
+                    </div>
+                    <a href="cart.html" class="cart-icon">🛒<span>0</span></a>
+                    <button id="theme-toggle" class="theme-toggle-btn">🌙</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Diskon 20% untuk Laptop Gaming!</h1>
+                    <p>Performa maksimal untuk pengalaman gaming terbaik. Stok terbatas!</p>
+                    <a href="shop.html" class="btn btn-primary">Belanja Sekarang</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories-section">
+            <div class="container">
+                <h2>Kategori Pilihan</h2>
+                <div class="category-grid">
+                    <div class="category-card">
+                        <a href="#">
+                            <img src="images/category-hp.png" alt="Handphone">
+                            <span>Handphone</span>
+                        </a>
+                    </div>
+                    <div class="category-card">
+                        <a href="#">
+                            <img src="images/category-laptop.png" alt="Laptop">
+                            <span>Laptop</span>
+                        </a>
+                    </div>
+                    <div class="category-card">
+                        <a href="#">
+                            <img src="images/category-acc.png" alt="Aksesoris">
+                            <span>Aksesoris</span>
+                        </a>
+                    </div>
+                    <div class="category-card">
+                        <a href="#">
+                            <img src="images/category-audio.png" alt="Audio">
+                            <span>Audio</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section class="featured-products-section">
+            <div class="container">
+                <h2>Produk Terlaris</h2>
+                <div id="featured-products-grid" class="products-grid">
+                    <!-- Produk unggulan akan di-generate oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Elekto.ID</h4>
+                    <p>Toko elektronik terpercaya dengan harga terbaik dan layanan pelanggan yang memuaskan.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Kontak Kami</h4>
+                    <p>Email: support@elekto.id</p>
+                    <p>WhatsApp: +62 812 3456 7890</p>
+                    <p>Lokasi: Jl. Teknologi No. 1, Jakarta</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Metode Pembayaran</h4>
+                    <p>COD, Transfer Bank, E-Wallet</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Elekto.ID. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <div id="toast-container"></div>
+</body>
+</html>

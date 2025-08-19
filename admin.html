@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Elekto.ID</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>Elekto.ID Admin</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#dashboard" class="active" data-section="dashboard">Dashboard</a></li>
+                    <li><a href="#orders" data-section="orders">Orders</a></li>
+                    <li><a href="#products" data-section="products">Products</a></li>
+                    <li><a href="#inventory" data-section="inventory">Inventory</a></li>
+                    <li><a href="#customers" data-section="customers">Customers</a></li>
+                    <li><a href="#promotions" data-section="promotions">Promotions</a></li>
+                    <li><a href="#content" data-section="content">Content</a></li>
+                    <li><a href="#reports" data-section="reports">Reports</a></li>
+                    <li><a href="#settings" data-section="settings">Settings</a></li>
+                    <li><a href="#audit-log" data-section="audit-log">Audit Log</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="admin-main-content">
+            <header class="admin-topbar">
+                <div class="topbar-left">
+                    <input type="text" placeholder="Search globally (⌘K)..." class="global-search-input">
+                </div>
+                <div class="topbar-right">
+                    <button class="btn-icon">🔔</button>
+                    <button class="btn-icon">➕ Quick Add</button>
+                    <button id="theme-toggle" class="theme-toggle-btn">🌙</button>
+                </div>
+            </header>
+            <section id="dashboard" class="admin-section active">
+                <h2>Dashboard</h2>
+                <div class="kpi-cards-grid">
+                    <div class="kpi-card">
+                        <h3>Revenue</h3>
+                        <p class="kpi-value">Rp 123.456.789</p>
+                        <span class="kpi-trend">+12% vs last month</span>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Orders Today</h3>
+                        <p class="kpi-value">150</p>
+                        <span class="kpi-trend">+5% vs yesterday</span>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Avg Order Value</h3>
+                        <p class="kpi-value">Rp 823.045</p>
+                        <span class="kpi-trend">-2% vs last month</span>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Refund Rate</h3>
+                        <p class="kpi-value">1.5%</p>
+                        <span class="kpi-trend">Stable</span>
+                    </div>
+                </div>
+                <div class="card mt-4">
+                    <h3>Sales Overview (Last 30 Days)</h3>
+                    <div class="chart-placeholder">
+                        <p>Sales chart will be displayed here.</p>
+                        <img src="images/saleschart.png" alt="Sales Chart Placeholder" style="width:100%; height:200px; object-fit:contain;">
+                    </div>
+                </div>
+                <div class="card mt-4">
+                    <h3>Recent Orders</h3>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#ELK001</td>
+                                    <td>John Doe</td>
+                                    <td>Rp 1.500.000</td>
+                                    <td><span class="badge badge-paid">Paid</span></td>
+                                    <td>2025-08-18</td>
+                                </tr>
+                                <tr>
+                                    <td>#ELK002</td>
+                                    <td>Jane Smith</td>
+                                    <td>Rp 850.000</td>
+                                    <td><span class="badge badge-shipped">Shipped</span></td>
+                                    <td>2025-08-17</td>
+                                </tr>
+                                <tr>
+                                    <td>#ELK003</td>
+                                    <td>Peter Jones</td>
+                                    <td>Rp 2.100.000</td>
+                                    <td><span class="badge badge-pending">Pending</span></td>
+                                    <td>2025-08-17</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            <section id="orders" class="admin-section">
+                <h2>Orders</h2>
+                <p>Order management will go here.</p>
+            </section>
+            <section id="products" class="admin-section">
+                <h2>Products</h2>
+                <div class="product-controls mb-3">
+                    <input type="text" id="product-search" class="form-control" placeholder="Search products by name or SKU...">
+                    <select id="product-category-filter" class="form-control">
+                        <option value="">All Categories</option>
+                        <option value="hp">Handphone</option>
+                        <option value="laptop">Laptop</option>
+                        <option value="aksesoris">Aksesoris</option>
+                        <option value="audio">Audio</option>
+                    </select>
+                    <select id="product-status-filter" class="form-control">
+                        <option value="">All Statuses</option>
+                        <option value="published">Published</option>
+                        <option value="draft">Draft</option>
+                    </select>
+                    <button class="btn btn-primary" id="add-new-product-btn">+ Add New Product</button>
+                    <button class="btn btn-secondary" id="export-products-btn">Export CSV</button>
+                    <input type="file" id="import-products-input" accept=".csv" style="display: none;">
+                    <button class="btn btn-secondary" id="import-products-btn">Import CSV</button>
+                </div>
+                <div id="product-list-container"></div>
+            </section>
+
+            <!-- Product Form Section -->
+            <section id="product-form-section" class="admin-section">
+                <h2><span id="form-title">Add New Product</span></h2>
+                <form id="product-form">
+                    <input type="hidden" id="product-id">
+                    <div class="form-group">
+                        <label for="product-name">Product Name</label>
+                        <input type="text" id="product-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-sku">SKU</label>
+                        <input type="text" id="product-sku" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-price">Price</label>
+                        <input type="number" id="product-price" class="form-control" required min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-category">Category</label>
+                        <select id="product-category" class="form-control">
+                            <option value="hp">Handphone</option>
+                            <option value="laptop">Laptop</option>
+                            <option value="aksesoris">Aksesoris</option>
+                            <option value="audio">Audio</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-brand">Brand</label>
+                        <input type="text" id="product-brand" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-image">Image URL</label>
+                        <input type="url" id="product-image" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-description">Description</label>
+                        <textarea id="product-description" class="form-control"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-status">Status</label>
+                        <select id="product-status" class="form-control">
+                            <option value="published">Published</option>
+                            <option value="draft">Draft</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Save Product</button>
+                        <button type="button" class="btn btn-secondary" id="cancel-product-form-btn">Cancel</button>
+                    </div>
+                </form>
+            </section>
+            <section id="inventory" class="admin-section">
+                <h2>Inventory</h2>
+                <p>Inventory management will go here.</p>
+            </section>
+            <section id="customers" class="admin-section">
+                <h2>Customers</h2>
+                <p>Customer management will go here.</p>
+            </section>
+            <section id="promotions" class="admin-section">
+                <h2>Promotions</h2>
+                <p>Promotions management will go here.</p>
+            </section>
+            <section id="content" class="admin-section">
+                <h2>Content</h2>
+                <p>Content management will go here.</p>
+            </section>
+            <section id="reports" class="admin-section">
+                <h2>Reports</h2>
+                <p>Reports will go here.</p>
+            </section>
+            <section id="settings" class="admin-section">
+                <h2>Settings</h2>
+                <p>Settings will go here.</p>
+            </section>
+            <section id="audit-log" class="admin-section">
+                <h2>Audit Log</h2>
+                <p>Audit log will go here.</p>
+            </section>
+        </main>
+    </div>
+    <div id="toast-container"></div>
+    <script src="scripts/main.js"></script>
+    <script src="scripts/admin.js"></script>
+</body>
+</html>

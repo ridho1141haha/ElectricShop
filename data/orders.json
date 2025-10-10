@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "customer_name": "Budi Santoso",
+        "total": 15850000,
+        "status": "Shipped",
+        "order_date": "2025-10-09T10:00:00Z"
+    },
+    {
+        "id": 2,
+        "customer_name": "Citra Lestari",
+        "total": 4200000,
+        "status": "Paid",
+        "order_date": "2025-10-10T11:30:00Z"
+    },
+    {
+        "id": 3,
+        "customer_name": "Agus Wijaya",
+        "total": 18500000,
+        "status": "Pending",
+        "order_date": "2025-10-10T14:00:00Z"
+    }
+]

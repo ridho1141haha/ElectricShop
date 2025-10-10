@@ -1,122 +1,27 @@
-// =================================
-// DATA PRODUK (DATABASE SEMENTARA)
-// =================================
+// Global products array, will be populated from JSON
 let products = [];
 
-function loadProducts() {
-    const savedProducts = localStorage.getItem('elektoProducts');
-    if (savedProducts) {
-        products = JSON.parse(savedProducts);
-    } else {
-        // Default hardcoded products if nothing in localStorage
-        products = [
-            {
-                id: 1,
-                name: 'Smartphone Pro X',
-                price: 12000000,
-                image: 'images/product-hp-1.png',
-                category: 'hp',
-                brand: 'BrandA',
-                rating: 4.5,
-                description: 'Smartphone flagship dengan kamera 108MP, layar Super AMOLED 120Hz, dan performa tercepat di kelasnya.',
-                specs: {
-                    'Layar': '6.7 inch Super AMOLED',
-                    'CPU': 'Snapdragon 8 Gen 2',
-                    'RAM': '12 GB',
-                    'Storage': '256 GB',
-                    'Garansi': '1 Tahun Resmi'
-                }
-            },
-            {
-                id: 2,
-                name: 'Laptop Ultrabook 14"',
-                price: 18500000,
-                image: 'images/product-laptop-1.png',
-                category: 'laptop',
-                brand: 'BrandB',
-                rating: 4.8,
-                description: 'Laptop tipis dan ringan untuk produktivitas tinggi. Ditenagai prosesor Intel Core i7 terbaru dan daya tahan baterai hingga 15 jam.',
-                specs: {
-                    'Layar': '14 inch IPS Display',
-                    'CPU': 'Intel Core i7-1360P',
-                    'RAM': '16 GB',
-                    'Storage': '1 TB NVMe SSD',
-                    'Garansi': '2 Tahun Global'
-                }
-            },
-            {
-                id: 3,
-                name: 'Wireless Headphone v2',
-                price: 2500000,
-                image: 'images/product-audio-1.png',
-                category: 'audio',
-                brand: 'BrandC',
-                rating: 4.6,
-                description: 'Nikmati kualitas suara premium dengan Active Noise Cancellation. Desain ergonomis untuk kenyamanan sepanjang hari.',
-                specs: {
-                    'Fitur': 'Active Noise Cancellation',
-                    'Konektivitas': 'Bluetooth 5.2',
-                    'Baterai': '24 Jam Pemakaian',
-                    'Garansi': '1 Tahun Resmi'
-                }
-            },
-            {
-                id: 4,
-                name: 'Mechanical Keyboard RGB',
-                price: 1200000,
-                image: 'images/product-acc-1.png',
-                category: 'aksesoris',
-                brand: 'BrandD',
-                rating: 4.9,
-                description: 'Keyboard mekanikal dengan switch Brown yang responsif dan senyap. Dilengkapi RGB per-key yang bisa dikustomisasi.',
-                specs: {
-                    'Switch': 'Tactile Brown',
-                    'Layout': 'Full-size 104 Keys',
-                    'Fitur': 'Full RGB Backlight',
-                    'Konektivitas': 'USB-C Wired'
-                }
-            },
-            {
-                id: 5,
-                name: 'Smartphone Lite',
-                price: 4500000,
-                image: 'images/product-hp-2.png',
-                category: 'hp',
-                brand: 'BrandA',
-                rating: 4.3,
-                description: 'Pilihan cerdas untuk kebutuhan harian. Baterai besar 5000mAh dan layar jernih untuk streaming dan sosial media.',
-                specs: {
-                    'Layar': '6.5 inch IPS LCD',
-                    'CPU': 'Snapdragon 680',
-                    'RAM': '6 GB',
-                    'Storage': '128 GB',
-                    'Garansi': '1 Tahun Resmi'
-                }
-            },
-            {
-                id: 6,
-                name: 'Gaming Laptop 15.6"',
-                price: 25000000,
-                image: 'images/product-laptop-2.jpg',
-                category: 'laptop',
-                brand: 'BrandD',
-                rating: 4.7,
-                description: 'Taklukkan semua game AAA dengan laptop gaming ini. Dibekali kartu grafis NVIDIA RTX 4060 dan layar 165Hz.',
-                specs: {
-                    'Layar': '15.6 inch 165Hz',
-                    'CPU': 'AMD Ryzen 7 7840HS',
-                    'GPU': 'NVIDIA RTX 4060',
-                    'RAM': '16 GB DDR5',
-                    'Storage': '1 TB NVMe SSD'
-                }
-            }
-        ];
+async function fetchProducts() {
+    try {
+        // Change fetch to point to the local JSON file
+        const response = await fetch('data/products.json');
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        products = data; // Update global products array
+        const shopGrid = document.getElementById('products-grid');
+        if (shopGrid) {
+            displayProducts(products, shopGrid); // Display all fetched products initially
+        }
+
+        // Re-initialize filters and search after products are loaded
+        initFiltersAndSearch();
+    } catch (error) {
+        console.error('Error fetching products:', error);
+        showToast('Gagal memuat produk. Silakan coba lagi nanti.');
     }
 }
-
-// Call loadProducts when script loads
-loadProducts();
-
 // =================================
 // LOGIKA MODE GELAP (DARK MODE)
 // =================================
@@ -220,7 +125,7 @@ function applyFilters() {
     const selectedCategories = Array.from(document.querySelectorAll('input[name="category"]:checked'))
                                     .map(checkbox => checkbox.value);
     if (selectedCategories.length > 0) {
-        filteredProducts = filteredProducts.filter(product => 
+        filteredProducts = filteredProducts.filter(product =>
             selectedCategories.includes(product.category)
         );
     }
@@ -229,7 +134,7 @@ function applyFilters() {
     const priceRangeInput = document.querySelector('input[type="range"]');
     if (priceRangeInput) {
         const maxPrice = parseInt(priceRangeInput.value);
-        filteredProducts = filteredProducts.filter(product => 
+        filteredProducts = filteredProducts.filter(product =>
             product.price <= maxPrice
         );
     }
@@ -249,11 +154,11 @@ function displayProducts(productsToDisplay, gridElement) {
         const productCard = `
             <div class="product-card">
                 <a href="product-detail.html?id=${product.id}">
-                    <img src="${product.image}" alt="${product.name}">
+                    <img src="${product.image_url}" alt="${product.name}">
                     <div class="product-info">
                         <h3 class="product-name">${product.name}</h3>
                         <p class="product-price">Rp ${product.price.toLocaleString('id-ID')}</p>
-                        <div class="product-rating"><span>${product.rating} ★</span></div>
+                        <!-- <div class="product-rating"><span>${product.rating} ★</span></div> -->
                     </div>
                 </a>
                 <button class="btn-add-to-cart" data-product-id="${product.id}">Add to Cart</button>
@@ -262,41 +167,54 @@ function displayProducts(productsToDisplay, gridElement) {
     });
 }
 
-function displayFeaturedProducts() {
+async function displayFeaturedProducts() {
     const featuredGrid = document.getElementById('featured-products-grid');
     if (featuredGrid) {
-        const featured = products.slice(0, 4);
-        displayProducts(featured, featuredGrid);
+        try {
+            // Simulate fetching featured products by taking the first 2 from the list
+            const featured = products.slice(0, 2);
+            displayProducts(featured, featuredGrid);
+        } catch (error) {
+            console.error('Error displaying featured products:', error);
+            featuredGrid.innerHTML = '<p>Gagal memuat produk unggulan.</p>';
+        }
     }
 }
 
-function displayProductDetail() {
+async function displayProductDetail() {
     const content = document.getElementById('product-detail-content');
     if (!content) return;
+
     const urlParams = new URLSearchParams(window.location.search);
     const productId = parseInt(urlParams.get('id'));
-    const product = products.find(p => p.id === productId);
-    if (product) {
-        let specsHtml = '';
-        for (const [key, value] of Object.entries(product.specs)) {
-            specsHtml += `<li><strong>${key}:</strong> ${value}</li>`;
+
+    if (!productId) {
+        content.innerHTML = '<p>ID Produk tidak valid.</p>';
+        return;
+    }
+
+    try {
+        // We already have products, just find the one with the matching ID
+        const product = products.find(p => p.id === productId);
+
+        if (product) {
+            content.innerHTML = `
+                <div class="product-image-section"><img src="${product.image_url}" alt="${product.name}"></div>
+                <div class="product-details-section">
+                    <h1>${product.name}</h1>
+                    <p class="product-price-detail">Rp ${product.price.toLocaleString('id-ID')}</p>
+                    <p class="product-description">${product.description}</p>
+                    <div class="product-actions">
+                        <button class="btn btn-primary">Beli Sekarang</button>
+                        <button class="btn-add-to-cart" data-product-id="${product.id}">Add to Cart</button>
+                    </div>
+                </div>`;
+        } else {
+            content.innerHTML = '<p>Produk tidak ditemukan.</p>';
         }
-        content.innerHTML = `
-            <div class="product-image-section"><img src="${product.image}" alt="${product.name}"></div>
-            <div class="product-details-section">
-                <h1>${product.name}</h1>
-                <div class="product-rating"><span>${product.rating} ★</span></div>
-                <p class="product-price-detail">Rp ${product.price.toLocaleString('id-ID')}</p>
-                <p class="product-description">${product.description}</p>
-                <h3>Spesifikasi</h3>
-                <ul class="product-specs">${specsHtml}</ul>
-                <div class="product-actions">
-                    <button class="btn btn-primary">Beli Sekarang</button>
-                    <button class="btn-add-to-cart" data-product-id="${product.id}">Add to Cart</button>
-                </div>
-            </div>`;
-    } else {
-        content.innerHTML = '<p>Produk tidak ditemukan.</p>';
+    } catch (error) {
+        console.error('Error displaying product detail:', error);
+        content.innerHTML = '<p>Terjadi kesalahan saat memuat produk.</p>';
     }
 }
 
@@ -321,7 +239,7 @@ function displayCart() {
             totalPrice += itemTotal;
             itemsHtml += `
                 <div class="cart-item">
-                    <img src="${product.image}" alt="${product.name}">
+                    <img src="${product.image_url}" alt="${product.name}">
                     <div class="cart-item-details">
                         <h3>${product.name}</h3>
                         <p>Rp ${product.price.toLocaleString('id-ID')}</p>
@@ -372,57 +290,28 @@ function displayOrderSummary() {
 // =================================
 // EVENT LISTENERS
 // =================================
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     initTheme();
     loadCart();
 
-    // Jalankan fungsi render yang sesuai dengan halaman
-    const shopGrid = document.getElementById('products-grid');
-    if (shopGrid) {
-        applyFilters(); // Call applyFilters for initial display on shop page
-    }
+    // Always fetch products on DOM load to have them available for all pages
+    await fetchProducts();
+
+    const pagePath = window.location.pathname;
+
+    // Page-specific display logic
+    if (pagePath.includes('index') || pagePath.endsWith('/')) {
+        await displayFeaturedProducts();
+    } else if (pagePath.includes('product-detail')) {
+        await displayProductDetail();
+    } 
     
-    displayFeaturedProducts();
-    if (document.getElementById('product-detail-content')) displayProductDetail();
+    // Render components that might depend on fetched product data
     if (document.getElementById('cart-items-container')) displayCart();
     if (document.getElementById('order-summary')) displayOrderSummary();
 
-    // Event listeners for filters on shop page
-    if (shopGrid) { // Only add listeners if on the shop page
-        const categoryCheckboxes = document.querySelectorAll('input[name="category"]');
-        categoryCheckboxes.forEach(checkbox => {
-            checkbox.addEventListener('change', applyFilters);
-        });
 
-        const priceRangeInput = document.querySelector('input[type="range"]');
-        const priceDisplay = document.querySelector('.price-range-display');
-
-        if (priceRangeInput && priceDisplay) {
-            // Dynamically set max value for price range based on products
-            const maxProductPrice = products.reduce((max, product) => Math.max(max, product.price), 0);
-            priceRangeInput.max = maxProductPrice;
-            priceRangeInput.value = maxProductPrice; // Set initial value to max
-
-            const updatePriceDisplay = () => {
-                const currentMaxPrice = parseInt(priceRangeInput.value);
-                if (currentMaxPrice === maxProductPrice) {
-                    priceDisplay.textContent = `Rp ${maxProductPrice.toLocaleString('id-ID')} ke atas`;
-                } else {
-                    priceDisplay.textContent = `Rp 0 - Rp ${currentMaxPrice.toLocaleString('id-ID')}`;
-                }
-            };
-
-            // Initial display update
-            updatePriceDisplay();
-
-            priceRangeInput.addEventListener('input', () => {
-                updatePriceDisplay();
-                applyFilters(); // Apply filters on price range change
-            });
-        }
-    }
-
-    // Event listener untuk tombol ganti tema
+    // Generic event listeners
     const themeToggleButton = document.getElementById('theme-toggle');
     if (themeToggleButton) {
         themeToggleButton.addEventListener('click', () => {
@@ -432,7 +321,89 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Event listener untuk live search
+    document.body.addEventListener('click', event => {
+        const target = event.target;
+        if (target.classList.contains('btn-add-to-cart')) {
+            const productId = parseInt(target.getAttribute('data-product-id'));
+            addToCart(productId);
+        }
+        if (target.classList.contains('btn-remove-from-cart')) {
+            const productId = parseInt(target.getAttribute('data-product-id'));
+            removeFromCart(productId);
+        }
+        if (target.classList.contains('btn-quantity-plus')) {
+            const productId = parseInt(target.getAttribute('data-product-id'));
+            changeQuantity(productId, 1);
+        }
+        if (target.classList.contains('btn-quantity-minus')) {
+            const productId = parseInt(target.getAttribute('data-product-id'));
+            changeQuantity(productId, -1);
+        }
+    });
+
+    const checkoutForm = document.getElementById('checkout-form');
+    if (checkoutForm) {
+        checkoutForm.addEventListener('submit', async event => {
+            event.preventDefault();
+            if (cart.length === 0) {
+                showToast('Keranjang Anda kosong!');
+                return;
+            }
+
+            // Simulate order success
+            showToast('Pesanan Anda berhasil dibuat!');
+            
+            // Clear cart
+            cart = [];
+            saveCart();
+            
+            // Redirect to confirmation page after a short delay
+            setTimeout(() => {
+                window.location.href = 'confirmation.html';
+            }, 1500);
+        });
+    }
+});
+
+// New function to initialize filters and search after products are loaded
+function initFiltersAndSearch() {
+    const shopGrid = document.getElementById('products-grid');
+    if (!shopGrid) return;
+
+    // Event listeners for filters on shop page
+    const categoryCheckboxes = document.querySelectorAll('input[name="category"]');
+    categoryCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', applyFilters);
+    });
+
+    const priceRangeInput = document.querySelector('input[type="range"]');
+    const priceDisplay = document.querySelector('.price-range-display');
+
+    if (priceRangeInput && priceDisplay) {
+        // Dynamically set max value for price range based on products
+        const maxProductPrice = products.reduce((max, product) => Math.max(max, product.price), 0);
+        priceRangeInput.max = maxProductPrice;
+        priceRangeInput.value = maxProductPrice; // Set initial value to max
+
+        const updatePriceDisplay = () => {
+            const currentMaxPrice = parseInt(priceRangeInput.value);
+            if (currentMaxPrice === maxProductPrice) {
+                priceDisplay.textContent = `Rp ${maxProductPrice.toLocaleString('id-ID')} ke atas`;
+            } else {
+                priceDisplay.textContent = `Rp 0 - Rp ${currentMaxPrice.toLocaleString('id-ID')}`; 
+            };
+        }
+
+        // Initial display update
+        updatePriceDisplay();
+
+        priceRangeInput.addEventListener('input', () => {
+            updatePriceDisplay();
+            applyFilters(); // Apply filters on price range change
+        });
+    }
+
+    // Event listener for live search
     const searchInput = document.querySelector('.search-bar input');
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
@@ -440,44 +411,11 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!shopGrid) return; // Hanya jalankan di halaman shop
 
             const searchTerm = e.target.value.toLowerCase();
-            const filteredProducts = products.filter(product => 
+            const filteredProducts = products.filter(product =>
                 product.name.toLowerCase().includes(searchTerm)
             );
             displayProducts(filteredProducts, shopGrid);
         });
     }
-
-    // Event delegation untuk semua action button
-    document.body.addEventListener('click', event => {
-        const target = event.target;
-        const productId = parseInt(target.getAttribute('data-product-id'));
-
-        if (target.classList.contains('btn-add-to-cart')) {
-            addToCart(productId);
-        }
-        if (target.classList.contains('btn-remove-from-cart')) {
-            removeFromCart(productId);
-        }
-        if (target.classList.contains('btn-quantity-plus')) {
-            changeQuantity(productId, 1);
-        }
-        if (target.classList.contains('btn-quantity-minus')) {
-            changeQuantity(productId, -1);
-        }
-    });
-
-    // Event listener untuk form checkout
-    const checkoutForm = document.getElementById('checkout-form');
-    if (checkoutForm) {
-        checkoutForm.addEventListener('submit', event => {
-            event.preventDefault();
-            if (cart.length === 0) {
-                alert('Keranjang Anda kosong!');
-                return;
-            }
-            cart = [];
-            saveCart();
-            window.location.href = 'confirmation.html';
-        });
-    }
-});
+    applyFilters(); // Apply filters initially after products are loaded
+}

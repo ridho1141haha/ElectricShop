@@ -1,0 +1,69 @@
+
+[
+    {
+        "id": 1,
+        "name": "Smartphone Flagship Pro X",
+        "price": 15000000,
+        "category": "hp",
+        "brand": "BrandX",
+        "image_url": "images/product-hp-1.png",
+        "description": "Smartphone terbaru dengan kamera 108MP, prosesor super cepat, dan layar AMOLED 120Hz. Pengalaman flagship dalam genggaman Anda.",
+        "status": "published",
+        "sku": "SKU-PRO-X"
+    },
+    {
+        "id": 2,
+        "name": "Laptop UltraBook 14-Z",
+        "price": 18500000,
+        "category": "laptop",
+        "brand": "BrandY",
+        "image_url": "images/product-laptop-1.png",
+        "description": "Laptop tipis dan ringan dengan performa tinggi. Ditenagai prosesor generasi terbaru, RAM 16GB, dan SSD 1TB. Cocok untuk profesional.",
+        "status": "published",
+        "sku": "SKU-UB-14Z"
+    },
+    {
+        "id": 3,
+        "name": "Headphone Wireless Noise-Cancelling",
+        "price": 2500000,
+        "category": "audio",
+        "brand": "BrandZ",
+        "image_url": "images/product-audio-1.png",
+        "description": "Nikmati musik tanpa gangguan dengan teknologi peredam bising aktif. Kualitas suara jernih dan bass mendalam. Baterai tahan hingga 30 jam.",
+        "status": "published",
+        "sku": "SKU-HP-NC1"
+    },
+    {
+        "id": 4,
+        "name": "Mouse Gaming RGB",
+        "price": 850000,
+        "category": "aksesoris",
+        "brand": "BrandX",
+        "image_url": "images/product-acc-1.png",
+        "description": "Mouse gaming dengan sensor presisi tinggi, 8 tombol yang dapat diprogram, dan pencahayaan RGB yang dapat disesuaikan. Tingkatkan akurasi gaming Anda.",
+        "status": "published",
+        "sku": "SKU-GM-RGB1"
+    },
+    {
+        "id": 5,
+        "name": "Smartphone Mid-Range A55",
+        "price": 4200000,
+        "category": "hp",
+        "brand": "BrandY",
+        "image_url": "images/product-hp-2.png",
+        "description": "Keseimbangan sempurna antara harga dan performa. Layar besar, baterai tahan lama, dan kamera serbaguna. Pilihan cerdas untuk kebutuhan sehari-hari.",
+        "status": "published",
+        "sku": "SKU-MR-A55"
+    },
+    {
+        "id": 6,
+        "name": "Laptop Gaming Legion",
+        "price": 25000000,
+        "category": "laptop",
+        "brand": "BrandZ",
+        "image_url": "images/product-laptop-2.jpg",
+        "description": "Laptop gaming dengan spek dewa, siap melibas semua game AAA. VGA terbaru, refresh rate 165Hz, dan sistem pendingin canggih.",
+        "status": "draft",
+        "sku": "SKU-LEGION-GAMING"
+    }
+]

@@ -1,10 +1,10 @@
-// Global products array, will be populated from JSON
+// Global products array, will be populated from API
 let products = [];
 
 async function fetchProducts() {
     try {
-        // Change fetch to point to the local JSON file
-        const response = await fetch('data/products.json');
+        // Change fetch to point to the new API endpoint
+        const response = await fetch('/api/products');
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -19,7 +19,7 @@ async function fetchProducts() {
         initFiltersAndSearch();
     } catch (error) {
         console.error('Error fetching products:', error);
-        showToast('Gagal memuat produk. Silakan coba lagi nanti.');
+        showToast('Gagal memuat produk. Pastikan server berjalan dan coba lagi.');
     }
 }
 // =================================
@@ -171,8 +171,11 @@ async function displayFeaturedProducts() {
     const featuredGrid = document.getElementById('featured-products-grid');
     if (featuredGrid) {
         try {
-            // Simulate fetching featured products by taking the first 2 from the list
-            const featured = products.slice(0, 2);
+            // Fetch all products and take the first 2 as featured
+            const response = await fetch('/api/products');
+            if (!response.ok) throw new Error('Gagal memuat produk unggulan.');
+            const allProducts = await response.json();
+            const featured = allProducts.slice(0, 2);
             displayProducts(featured, featuredGrid);
         } catch (error) {
             console.error('Error displaying featured products:', error);
@@ -194,8 +197,10 @@ async function displayProductDetail() {
     }
 
     try {
-        // We already have products, just find the one with the matching ID
-        const product = products.find(p => p.id === productId);
+        // Fetch the specific product by its ID
+        const response = await fetch(`/api/products/${productId}`);
+        if (!response.ok) throw new Error('Gagal memuat detail produk.');
+        const product = await response.json();
 
         if (product) {
             content.innerHTML = `

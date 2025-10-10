@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- DATA FETCHING FUNCTIONS ---
     const fetchAdminProducts = async () => {
         try {
-            const response = await fetch('data/products.json');
+            const response = await fetch('/api/products');
             adminProducts = await response.json();
             renderProductsTable(adminProducts);
         } catch (error) {
@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const fetchAdminOrders = async () => {
         try {
+            // This still uses a JSON file, will be updated later
             const response = await fetch('data/orders.json');
             adminOrders = await response.json();
             if (document.getElementById('dashboard').classList.contains('active')) {
@@ -37,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const fetchAdminKpis = async () => {
         try {
+            // This still uses a JSON file, will be updated later
             const response = await fetch('data/kpis.json');
             const kpis = await response.json();
             renderKpiCards(kpis);
@@ -150,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- PRODUCT FORM LOGIC (SIMULATED) ---
+    // --- PRODUCT FORM LOGIC ---
     const productForm = document.getElementById('product-form');
     const showProductForm = (product = null) => {
         document.getElementById('products').classList.remove('active');
@@ -177,18 +179,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const hideProductForm = () => {
         productFormSection.classList.remove('active');
         document.getElementById('products').classList.add('active');
-        renderProductsTable(adminProducts); // Re-render table with current data
+        fetchAdminProducts(); // Refresh product list
     };
 
     document.getElementById('add-new-product-btn')?.addEventListener('click', () => showProductForm());
     document.getElementById('cancel-product-form-btn')?.addEventListener('click', hideProductForm);
 
-    productForm?.addEventListener('submit', (e) => {
+    productForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
-        // NOTE: This is a simulation. Changes will NOT be saved permanently.
         const id = document.getElementById('product-id').value;
+        const url = id ? `/api/products/${id}` : '/api/products';
+        const method = id ? 'PUT' : 'POST';
+
         const productData = {
-            id: id ? parseInt(id) : Date.now(), // Create a temporary ID for new products
             name: document.getElementById('product-name').value,
             sku: document.getElementById('product-sku').value,
             price: parseFloat(document.getElementById('product-price').value),
@@ -199,21 +202,25 @@ document.addEventListener('DOMContentLoaded', () => {
             status: document.getElementById('product-status').value
         };
 
-        if (id) { // Editing existing product
-            const index = adminProducts.findIndex(p => p.id === parseInt(id));
-            if (index !== -1) {
-                adminProducts[index] = productData;
-            }
-        } else { // Adding new product
-            adminProducts.push(productData);
-        }
+        try {
+            const response = await fetch(url, {
+                method: method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(productData)
+            });
 
-        showToast(id ? 'Produk berhasil diperbarui (simulasi)' : 'Produk berhasil ditambahkan (simulasi)');
-        hideProductForm();
+            if (!response.ok) throw new Error(await response.text());
+
+            showToast(id ? 'Produk berhasil diperbarui' : 'Produk berhasil ditambahkan');
+            hideProductForm();
+        } catch (error) {
+            console.error('Error saving product:', error);
+            showToast('Gagal menyimpan produk.');
+        }
     });
 
-    // --- ACTION BUTTONS (EDIT/DELETE - SIMULATED) ---
-    document.body.addEventListener('click', (e) => {
+    // --- ACTION BUTTONS (EDIT/DELETE) ---
+    document.body.addEventListener('click', async (e) => {
         if (e.target.classList.contains('btn-edit-product')) {
             const id = parseInt(e.target.dataset.productId);
             const product = adminProducts.find(p => p.id === id);
@@ -222,11 +229,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (e.target.classList.contains('btn-delete-product')) {
             const id = parseInt(e.target.dataset.productId);
-            if (confirm(`Yakin ingin menghapus produk ID: ${id}? (Simulasi)`)) {
-                // NOTE: This is a simulation. Deletion is not permanent.
-                adminProducts = adminProducts.filter(p => p.id !== id);
-                showToast('Produk berhasil dihapus (simulasi).');
-                renderProductsTable(adminProducts); // Re-render the table
+            if (confirm(`Yakin ingin menghapus produk ID: ${id}?`)) {
+                try {
+                    const response = await fetch(`/api/products/${id}`, { method: 'DELETE' });
+                    if (!response.ok) throw new Error('Gagal menghapus produk');
+                    
+                    showToast('Produk berhasil dihapus.');
+                    fetchAdminProducts(); // Refresh list
+                } catch (error) {
+                    console.error('Error deleting product:', error);
+                    showToast(error.message);
+                }
             }
         }
     });

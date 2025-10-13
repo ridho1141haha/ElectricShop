@@ -355,17 +355,39 @@ document.addEventListener('DOMContentLoaded', async () => {
                 return;
             }
 
-            // Simulate order success
-            showToast('Pesanan Anda berhasil dibuat!');
-            
-            // Clear cart
-            cart = [];
-            saveCart();
-            
-            // Redirect to confirmation page after a short delay
-            setTimeout(() => {
-                window.location.href = 'confirmation.html';
-            }, 1500);
+            const formData = new FormData(checkoutForm);
+            const orderData = {
+                customer_name: formData.get('name'),
+                address: formData.get('address'),
+                phone: formData.get('phone'),
+                payment_method: formData.get('payment'),
+                items: cart.map(item => {
+                    const product = products.find(p => p.id === item.id);
+                    return { id: item.id, quantity: item.quantity, price: product.price };
+                }),
+                total: cart.reduce((acc, item) => {
+                    const product = products.find(p => p.id === item.id);
+                    return acc + (product.price * item.quantity);
+                }, 0)
+            };
+
+            try {
+                const response = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderData)
+                });
+                const result = await response.json();
+                if (result.success) {
+                    cart = [];
+                    saveCart();
+                    window.location.href = `confirmation.html?order_id=${result.order_id}`;
+                } else {
+                    showToast(result.message || 'Gagal membuat pesanan.');
+                }
+            } catch (error) {
+                showToast('Terjadi kesalahan: ' + error.message);
+            }
         });
     }
 });

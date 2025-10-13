@@ -23,16 +23,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const fetchAdminOrders = async () => {
         try {
-            // This still uses a JSON file, will be updated later
-            const response = await fetch('data/orders.json');
+            const response = await fetch('/api/orders');
+            if (!response.ok) {
+                throw new Error(`Server responded with status: ${response.status}`);
+            }
             adminOrders = await response.json();
             if (document.getElementById('dashboard').classList.contains('active')) {
                 renderRecentOrdersTable(adminOrders.slice(0, 3));
             }
             renderOrdersTable(adminOrders);
         } catch (error) {
-            console.error('Error fetching admin orders:', error);
-            showToast('Gagal memuat pesanan.');
+            console.error('Full error object:', error);
+            showToast('Gagal memuat pesanan. Cek konsol browser untuk detail.');
         }
     };
 

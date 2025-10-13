@@ -90,6 +90,63 @@ app.delete('/api/products/:id', (req, res) => {
     });
 });
 
+// API endpoint to get all orders
+app.get('/api/orders', (req, res) => {
+    console.log('Received request for /api/orders');
+    const sql = `SELECT * FROM orders ORDER BY order_date DESC`;
+    db.all(sql, [], (err, rows) => {
+        if (err) {
+            console.error('Error fetching orders:', err.message);
+            res.status(500).json({ error: err.message });
+            return;
+        }
+        console.log(`Found ${rows.length} orders.`);
+        res.json(rows);
+    });
+});
+
+// API endpoint to create a new order
+app.post('/api/orders', (req, res) => {
+    const { customer_name, address, phone, payment_method, total, items } = req.body;
+
+    db.serialize(() => {
+        db.run('BEGIN TRANSACTION');
+
+        const orderSql = `INSERT INTO orders (customer_name, address, phone, payment_method, total, status) VALUES (?, ?, ?, ?, ?, 'Pending')`;
+        db.run(orderSql, [customer_name, address, phone, payment_method, total], function(err) {
+            if (err) {
+                db.run('ROLLBACK');
+                res.status(400).json({ error: err.message });
+                return;
+            }
+
+            const orderId = this.lastID;
+            const itemsSql = `INSERT INTO order_items (order_id, product_id, quantity, price) VALUES (?, ?, ?, ?)`;
+            const stmt = db.prepare(itemsSql);
+
+            for (const item of items) {
+                stmt.run(orderId, item.id, item.quantity, item.price, (err) => {
+                    if (err) {
+                        db.run('ROLLBACK');
+                        res.status(400).json({ error: err.message });
+                        return;
+                    }
+                });
+            }
+
+            stmt.finalize((err) => {
+                if (err) {
+                    db.run('ROLLBACK');
+                    res.status(400).json({ error: err.message });
+                    return;
+                }
+                db.run('COMMIT');
+                res.json({ success: true, order_id: orderId });
+            });
+        });
+    });
+});
+
 app.listen(port, () => {
     console.log(`Server running at http://localhost:${port}`)
 });
